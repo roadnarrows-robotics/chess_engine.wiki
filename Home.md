@@ -13,7 +13,7 @@ Nearing completion. (About time!) I need to add:
 ## License
 MIT
 
-# Summary
+# ![bN][bN] Summary
 ## What It Is
 The chess_engine meta-package provides a set of libraries, headers,
 and ROS nodes to facilitate the developemnt of robotic chess playing algorithms.
@@ -59,11 +59,13 @@ obtaining Chess Nirvana. Good luck.
 # Game Scenarios
 Game | Player 0 | Player 1
 ---- | -------- | --------
-Auto-Play | CE0 | CE1 black/white
-Robot vs. Computer | CE0 | CE1
-Robot vs. Human | CE0 | human
-Robot vs. Robot | CE0 | CE1
-Computer vs. Human | CE0 | human
+Auto-Play | ce0 | ce1
+Robot vs. Computer | robot+ce0 | ce1
+Robot vs. Human | robot+ce0 | human
+Robot vs. Robot | robot+ce0 | robot+ce1
+Computer vs. Human | ce0 | human
 
 <!-- images -->
 [ref_diagram]: https://github.com/roadnarrows-robotics/chess_engine/wiki/images/RefDiagram.png
+[bN]: https://github.com/roadnarrows-robotics/chess_engine/wiki/images/blackknight.png
+[wN]: https://github.com/roadnarrows-robotics/chess_engine/wiki/images/whiteknight.png
