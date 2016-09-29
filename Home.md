@@ -22,7 +22,7 @@ The end goal? Make a robotic manipulator that autonomously competes against a
 human or robot opponent, playing on a physical board with physical pieces. 
 
 To that end, the developers of **the** perfect robotic chess playing machine
-must solve the following problems:
+must consider a (sub)siet of the following problem domains:
 * Locate and orient the chess board.
 * Locate and recognize the chess pieces.
 * Apply kinodynamic algorithms to move, grasp, and release any chess piece.
@@ -30,14 +30,16 @@ must solve the following problems:
 good chess etiquete.
 (Don't try to move when someone's hand is hovering over the board,
 equivocating over a move!)
-* Define victory moves to be a very bad winner.
 * Reset the physical game from the current board state and off-board captured
+* Train the robot to recognize a new board with chess pieces of a new style and
+color.
+* Define victory moves to be a very bad winner.
 pieces.
 * Add synthesized voice to distract your opponent's concentration and
 entertain your judges.
 
 ### The Game
-The <em>chess_server</em> ROS node supports the **full** game of chess:
+The chess_engine package supports the **full** game of chess:
 * Basic moves
 * Castling
 * Pawn promotion
@@ -46,8 +48,8 @@ The <em>chess_server</em> ROS node supports the **full** game of chess:
 
 
 ## What It Is Not
-If you are looking to develop a Deeper Blue, this repo will not aid you in
-obtaining Chess Nirvana. Good luck.
+If you are looking to develop a Deeper Blue, this repo will not avail.
+You must trek to the distant Himalayas to reach Chess Nirvana. Good luck.
 
 # ![wN][wN] Requirements
 * Ubuntu 16.04 + ROS kinetic _or_ Ubuntu 14.04 + ROS indigo
