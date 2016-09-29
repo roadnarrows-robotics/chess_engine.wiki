@@ -1,8 +1,9 @@
-chess_engine
+chess_engine wiki
 ============
 
-A ROS package to enable the easy integration of the GNU chess engine into your
-robotic applications. 
+![bK][bK] A ROS package to enable the easy integration of the GNU chess engine
+into your robotic applications. 
+![bQ][bQ]
 
 ## Status
 Nearing completion. (About time!) I need to add:
@@ -48,15 +49,15 @@ The <em>chess_server</em> ROS node supports the **full** game of chess:
 If you are looking to develop a Deeper Blue, this repo will not aid you in
 obtaining Chess Nirvana. Good luck.
 
-# Requirements
+# ![wN][wN] Requirements
 * Ubuntu 16.04 + ROS kinetic _or_ Ubuntu 14.04 + ROS indigo
 * GNU Chess 6.x
 * Qt 5.x
 
-# System Reference Diagram
+# ![bR][bR] System Reference Diagram
 ![Reference Diagram][ref_diagram]
 
-# Game Scenarios
+# ![wR][wR] Game Scenarios
 Game | Player 0 | Player 1
 ---- | -------- | --------
 Auto-Play | ce0 | ce1
@@ -67,5 +68,11 @@ Computer vs. Human | ce0 | human
 
 <!-- images -->
 [ref_diagram]: https://github.com/roadnarrows-robotics/chess_engine/wiki/images/RefDiagram.png
+[bK]: https://github.com/roadnarrows-robotics/chess_engine/wiki/images/blackking.png
+[wK]: https://github.com/roadnarrows-robotics/chess_engine/wiki/images/whiteking.png
+[bQ]: https://github.com/roadnarrows-robotics/chess_engine/wiki/images/blackqueen.png
+[wQ]: https://github.com/roadnarrows-robotics/chess_engine/wiki/images/whitequeen.png
+[bR]: https://github.com/roadnarrows-robotics/chess_engine/wiki/images/blackrook.png
+[wR]: https://github.com/roadnarrows-robotics/chess_engine/wiki/images/whiterook.png
 [bN]: https://github.com/roadnarrows-robotics/chess_engine/wiki/images/blackknight.png
 [wN]: https://github.com/roadnarrows-robotics/chess_engine/wiki/images/whiteknight.png
