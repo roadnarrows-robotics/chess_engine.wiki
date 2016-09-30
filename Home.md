@@ -23,7 +23,7 @@ either a human or robot opponent, playing on a physical board with
 physical pieces. 
 
 To that end, the developers of **the** perfect robotic chess playing machine
-must consider a (sub)siet of the following problem domains:
+must consider a (sub)set of the following problem domains:
 * Locate and orient the chess board.
 * Locate and recognize the chess pieces on or off the board.
 * Apply kinodynamic algorithms to move, grasp, and release any chess piece.
