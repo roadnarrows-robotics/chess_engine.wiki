@@ -77,11 +77,11 @@ Computer vs. Human | ce0 | human
 
 <!-- images -->
 [ref_diagram]: https://github.com/roadnarrows-robotics/chess_engine/wiki/images/RefDiagram.png
-[bK]: https://github.com/roadnarrows-robotics/chess_engine/wiki/images/blackking.png
-[wK]: https://github.com/roadnarrows-robotics/chess_engine/wiki/images/whiteking.png
-[bQ]: https://github.com/roadnarrows-robotics/chess_engine/wiki/images/blackqueen.png
-[wQ]: https://github.com/roadnarrows-robotics/chess_engine/wiki/images/whitequeen.png
-[bR]: https://github.com/roadnarrows-robotics/chess_engine/wiki/images/blackrook.png
-[wR]: https://github.com/roadnarrows-robotics/chess_engine/wiki/images/whiterook.png
-[bN]: https://github.com/roadnarrows-robotics/chess_engine/wiki/images/blackknight.png
-[wN]: https://github.com/roadnarrows-robotics/chess_engine/wiki/images/whiteknight.png
+[bK]: https://github.com/roadnarrows-robotics/chess_engine/wiki/images/chesspieces/blackking32.png
+[wK]: https://github.com/roadnarrows-robotics/chess_engine/wiki/images/chesspieces/whiteking32.png
+[bQ]: https://github.com/roadnarrows-robotics/chess_engine/wiki/images/chesspieces/blackqueen32.png
+[wQ]: https://github.com/roadnarrows-robotics/chess_engine/wiki/images/chesspieces/whitequeen32.png
+[bR]: https://github.com/roadnarrows-robotics/chess_engine/wiki/images/chesspieces/blackrook32.png
+[wR]: https://github.com/roadnarrows-robotics/chess_engine/wiki/images/chesspieces/whiterook32.png
+[bN]: https://github.com/roadnarrows-robotics/chess_engine/wiki/images/chesspieces/blackknight32.png
+[wN]: https://github.com/roadnarrows-robotics/chess_engine/wiki/images/chesspieces/whiteknight32.png
