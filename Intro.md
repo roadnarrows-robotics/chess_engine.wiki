@@ -10,8 +10,8 @@ chess_server...
 rqt_chess...
 
 ## C++ SDK
-libchessengine... \n
-headders... \n
+libchessengine... <br>
+headders... <br>
 
 ## Utilities
-chess_engine_cli... \n
+chess_engine_cli...

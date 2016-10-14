@@ -70,7 +70,7 @@ Robot vs. Robot | robot+ce0 | robot+ce1
 Computer vs. Human | ce0 | human
 
 
-<!-- images -->
+<!-- references -->
 [ref_diagram]: https://github.com/roadnarrows-robotics/chess_engine/wiki/images/RefDiagram.png
 [bK]: https://github.com/roadnarrows-robotics/chess_engine/wiki/images/chesspieces/blackking32.png
 [wK]: https://github.com/roadnarrows-robotics/chess_engine/wiki/images/chesspieces/whiteking32.png
