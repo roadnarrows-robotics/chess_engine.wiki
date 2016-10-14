@@ -1,14 +1,12 @@
-chess_engine wiki
+![bK][bK] chess_engine wiki
 ============
 
-![bK][bK]
 A ROS package to enable the easy integration of the GNU chess engine
 into your robotic applications. 
 
 ## Status
 Nearing completion. (About time!) I need to add:
 * <em>rqt_chess</em> visualizer
-* a secondary chess engine backend
 * refine the ROS messages and services.
 
 ## License
@@ -60,7 +58,7 @@ You must trek to the distant Himalayas to reach your Chess Nirvana. Good luck.
 * Qt 5.x
 
 # ![bR][bR] System Reference Diagram
-![Reference Diagram][ref_diagram]
+[![Reference Diagram][ref_diagram](https://github.com/roadnarrows-robotics/chess_engine/wiki/images/RefDiagram.png)
 
 # ![wR][wR] Game Scenarios
 Game | Player 0 | Player 1
@@ -70,9 +68,6 @@ Robot vs. Computer | robot+ce0 | ce1
 Robot vs. Human | robot+ce0 | human
 Robot vs. Robot | robot+ce0 | robot+ce1
 Computer vs. Human | ce0 | human
-
----
-![bQ][bQ] RoadNarrows LLC
 
 
 <!-- images -->
