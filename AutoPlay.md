@@ -2,13 +2,13 @@
 <em>Description to be written</em>
 
 ## Connection
-[![AutoPlay Scenario][scenario_cece]][scenario_cece]
+[![Scenario][scenario]][scenario]
 
 ## Event Sequence
-[![AutoPlay PingPong][pingpong_cece]][pingpong_cece]
+[![PingPong][pingpong]][pingpong]
 
 
 <!-- references -->
-[scenario_cece]: https://github.com/roadnarrows-robotics/chess_engine/wiki/images/ScenarioCeCe.png
-[pingpong_cece]: https://github.com/roadnarrows-robotics/chess_engine/wiki/images/PingPongCeCeDiagram.png
+[scenario]: https://github.com/roadnarrows-robotics/chess_engine/wiki/images/ScenarioCeCe.png
+[pingpong]: https://github.com/roadnarrows-robotics/chess_engine/wiki/images/PingPongCeCeDiagram.png
 
