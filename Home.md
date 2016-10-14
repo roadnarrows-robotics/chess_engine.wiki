@@ -58,7 +58,7 @@ You must trek to the distant Himalayas to reach your Chess Nirvana. Good luck.
 * Qt 5.x
 
 # ![bR][bR] System Reference Diagram
-[![Reference Diagram][ref_diagram](https://github.com/roadnarrows-robotics/chess_engine/wiki/images/RefDiagram.png)
+[![Reference Diagram][ref_diagram]](https://github.com/roadnarrows-robotics/chess_engine/wiki/images/RefDiagram.png)
 
 # ![wR][wR] Game Scenarios
 Game | Player 0 | Player 1
