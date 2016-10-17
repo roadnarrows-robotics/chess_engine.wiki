@@ -7,13 +7,17 @@ The chess engine and the gnuchess back end support two forms of move notation:
 ### Note
 
 ## Backus-Naur Form
+```c
+char s = "hello\n";
+printf(s);
 ```
+```bnf
 (* Algebraic Notation *)
-an ::= can | san
+an = can | san 
 
 (* Coordinate Algebraic Notation *)
 can ::= can-en-passant
-      | can castling
+      | can-castling
       | pos pos "(" major-piece ")"
       | pos pos "=" major-piece
       | pos pos
