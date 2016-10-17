@@ -7,82 +7,89 @@ The chess engine and the gnuchess back end support two forms of move notation:
 ### Note
 
 ## Backus-Naur Form
-```c
-char s = "hello\n";
-printf(s);
-```
-```bnf
+<!-- block code is bnf, but not supported? rust is a hack -->
+```rust
 (* Algebraic Notation *)
-an = can | san 
+an ::= can | san 
 
 (* Coordinate Algebraic Notation *)
-can ::= can-en-passant
-      | can-castling
-      | pos pos "(" major-piece ")"
-      | pos pos "=" major-piece
+can ::= can_promotion
       | pos pos
 
-(* necessary but not sufficient *)
-can-en-passant ::=
-
-(* necessary but not sufficient *)
-can-castling ::=
+(* pawn promotion *)
+can_promotion ::= pos pos "(" major_piece ")"
+                | pos pos PROMOTION_MODIFIER major_piece
 
 (* Standard Algebraic Notation *)
-san ::= basic-move
+san ::= basic_move
       | capture
-      | en-passant
+      | en_passant
       | castling
       | promotion
 
-basic-move ::= pawn-move
-             | major-move
+(* basic move: no capture, no special move *)
+basic_move ::= pawn_move
+             | major_piece_move
 
-capture ::= pawn-capture
-          | major-capture
+(* capture move *)
+capture ::= pawn_capture            (* pawn captures a piece *)
+          | major_piece_capture     (* major piece captures a piece *)
 
-en-passant ::= file capture-modifier pos en-passant-modifier
+en_passant ::= FILE CAPTURE_MODIFIER pos EN_PASSANT_MODIFIER
 
-pawn-move ::= pos
+castling ::= CASTLING_KINGSIDE | CASTLING_QUEENSIDE
 
-major-move ::= major-piece pos
+promotion ::= FILE "8" PROMOTION_MODIFIER major_piece
+            | FILE "1" PROMOTION_MODIFIER major_piece
+
+pawn_move ::= pos
+
+major_piece_move ::= major_piece pos
 
 (* pawn capturing a piece *)
-pawn-capture ::= file capture-modifier pos
+pawn_capture ::= FILE CAPTURE_MODIFIER pos
 
 (* major piece capturing a piece *)
-major-capture ::= major-piece capture-modifier pos
+major_piece_capture ::= major_piece CAPTURE_MODIFIER pos
 
-(* SAN capture piece modifier *)
-capture-modifier    ::= "x" | ":"
+(* capture piece modifier *)
+CAPTURE_MODIFIER ::= "x" | ":"
 
-(* SAN en passant capture piece modifier *)
-en-passant-modifier ::= "e.p"
+(* en passant modifier *)
+EN_PASSANT_MODIFIER ::= "e.p"
 
-castling-modifier ::= "0-0" | "0-0-0"
+CASTLING_KINGSIDE  ::= "0-0"
 
-check-modifier ::= "+"
+CASTLING_QUEENSIDE ::= "0-0-0"
 
-checkmate-modifier ::= "#"
+PROMOTION_MODIFIER ::= "=" | "/"
 
-resign ::= "resign"
+CHECK_MODIFIER ::= "+"
 
-end-of-game ::= "1-0" | "0-1" | "1/2-1/2"
+CHECKMATE_MODIFIER ::= "#"
 
-major-piece ::= king | queen | bishop | knight | rook
+RESIGN ::= "resign"
 
-piece ::= major-piece | pawn
+end_of_game ::= WHITE_WINS | BLACK_WINS | DRAW
 
-king    ::= "K"
-queen   ::= "Q"
-bishop  ::= "B"
-knight  ::= "N"
-rook    ::= "R"
-pawn    ::= "P"
+WHITE_WINS ::= "1-0"
+BLACK_WINS ::= "0-1"
+DRAW       ::= "1/2-1/2"
 
-pos ::= file rank
+piece ::= major_piece | PAWN
 
-file ::= "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h"
-rank ::= "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8"
+major_piece ::= KING | QUEEN | BISHOP | KNIGHT | ROOK
+
+KING    ::= "K"
+QUEEN   ::= "Q"
+BISHOP  ::= "B"
+KNIGHT  ::= "N"
+ROOK    ::= "R"
+PAWN    ::= "P"
+
+pos ::= FILE RANK
+
+FILE ::= "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h"
+RANK ::= "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8"
 
 ```
