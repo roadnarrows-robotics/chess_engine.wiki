@@ -8,17 +8,17 @@ The chess engine and the gnuchess back end support two forms of move notation:
 
 ## Backus-Naur Form
 <!-- block code is bnf, but not supported? rust is a hack -->
-```bnf
+```rust
 (* Algebraic Notation *)
 an ::= can | san 
 
-(* Coordinate Algebraic Notation *)
-can ::= can_promotion
-      | pos pos
+(* Coordinate Algebraic Notation.
+can ::= pos pos
+      | pos pos can_promotion
 
-(* CAN pawn promotion; examples: "a7a8(Q)" "d2d1=N" *)
-can_promotion ::= pos pos "(" major_piece ")"
-                | pos pos PROMOTION_MODIFIER major_piece
+(* CAN pawn promotion. Examples: "(Q)" "=N" *)
+can_promotion ::= "(" major_piece ")"
+                | promotion_mod major_piece
 
 (* Standard Algebraic Notation *)
 san ::= basic_move
@@ -27,95 +27,116 @@ san ::= basic_move
       | castling
       | promotion
 
-(* SAN basic move; no capture, no special move *)
+(* SAN basic move (i.e. no capture, no special move). *)
 basic_move ::= pawn_move
              | major_piece_move
 
-(* SAN capture move *)
-capture ::= pawn_capture            (* pawn captures a piece *)
-          | major_piece_capture     (* major piece captures a piece *)
+(* SAN capture move. *)
+capture ::= pawn_capturing        (* pawn captures a piece *)
+          | major_piece_capturing (* major piece captures a piece *)
 
-(* SAN en passant move *)
-en_passant ::= FILE CAPTURE_MODIFIER pos EN_PASSANT_MODIFIER
+(* SAN en passant move. Example: "exd6e.p" *)
+en_passant ::= file capture_mod pos en_passant_mod
 
-(* SAN castling move *)
-castling ::= CASTLING_KINGSIDE | CASTLING_QUEENSIDE
+(* SAN castling move. *)
+castling ::= castling_kingside | castling-queenside
 
-(* SAN pawn promotion move; examples: "b8=Q" "b1=Q" *)
-promotion ::= FILE rank_ult PROMOTION_MODIFIER promotion_piece
+(* SAN pawn promotion move. Examples: "b8=Q" "b1=Q" *)
+promotion ::= file rank_ult promotion_mod promotion_piece
 
-(* pawn basic move; examples: "c3" "e5" "de3" *)
+(* SAN pawn basic move. Examples: "c3" "e5" "de3" *)
 pawn_move ::= pos
-            | pos_src pos
+            | disambiguation pos
 
-(* major piece basic move; examples: "Nc3" "Kd2" "Rdd5" "N5f3" *)
+(* SAN major piece basic move. Examples: "Nc3" "Kd2" "Rdd5" "N5f3" *)
 major_piece_move ::= major_piece pos
-                   | major_piece pos_src pos
+                   | major_piece disambiguation pos
 
-(* pawn capturing a piece *)
-pawn_capture ::= FILE CAPTURE_MODIFIER pos
+(* SAN pawn capturing a piece. Examples: "exd7" "axb4" *)
+pawn_capturing ::= file capture_mod pos
 
-(* major piece capturing a piece *)
-major_piece_capture ::= major_piece CAPTURE_MODIFIER pos
-                      | major_piece pos_src CAPTURE_MODIFIER pos
+(* SAN major piece capturing a piece. Examples: "Bxe5" "Ngxf3" *)
+major_piece_capturing ::= major_piece capture_mod pos
+                        | major_piece disambiguation capture_mod pos
 
-pos_src ::= FILE (* disambiguate by including starting file *)
-          | RANK (* disambiguate by including starting rank *)
-          | pos  (* disambiguate by including starting position *)
+(* SAN move disambiguation in priority order. *)
+disambiguation ::= file (* disambiguate by including move's starting file *)
+                 | rank (* disambiguate by including move's starting rank *)
+                 | pos  (* disambiguate by including move's starting position *)
 
-(* capture piece modifier *)
-CAPTURE_MODIFIER ::= "x" | ":"
+(* Capture piece modifier. *)
+capture_mod ::= "x" | ":"
 
-(* en passant modifier *)
-EN_PASSANT_MODIFIER ::= "e.p"
+(* En passant modifier. *)
+en_passant_mod ::= "e.p"
 
-CASTLING_KINGSIDE  ::= "0-0"
+(* Castling kingside move. *)
+castling_kingside  ::= "0-0"
 
-CASTLING_QUEENSIDE ::= "0-0-0"
+(* Castling queenside move. *)
+castling-queenside ::= "0-0-0"
 
-PROMOTION_MODIFIER ::= "=" | "/"
+(* Promotion modifier. *)
+promotion_mod ::= "=" | "/"
 
-CHECK_MODIFIER ::= "+"
+(* Check modifier. *)
+check_mod ::= "+" | "++"
 
-CHECKMATE_MODIFIER ::= "#"
+(* Checkmate modifier. *)
+checkmate_mod ::= "#"
 
-(* resign from game *) 
-RESIGN ::= "resign"
+(* resign from game (not part of SAN) *) 
+resign ::= "resign"
 
-(* end of game outcome *)
-end_of_game ::= WHITE_WINS | BLACK_WINS | DRAW
+(* End of game outcome (not part of SAN) *)
+end_of_game ::= white_wins | black_wins | draw
 
-WHITE_WINS ::= "1-0"
-BLACK_WINS ::= "0-1"
-DRAW       ::= "1/2-1/2"
+(* Winners. *)
+white_wins ::= "1-0"
+black_wins ::= "0-1"
+draw       ::= "1/2-1/2"
 
-(* any chess peices *)
-piece ::= major_piece | PAWN
+(* Any chess peice. *)
+piece ::= major_piece | pawn
 
-(* any major (non-pawn) piece )
-major_piece ::= KING | QUEEN | BISHOP | KNIGHT | ROOK
+(* Any major (non-pawn) piece. )
+major_piece ::= king | queen | bishop | knight | rook
 
-(* any promotable piece *)
-promotion_piece ::= QUEEN | BISHOP | KNIGHT | ROOK
+(* Any promotable piece. *)
+promotion_piece ::= queen | bishop | knight | rook
 
-(* chess pieces *)
-KING    ::= "K"
-QUEEN   ::= "Q"
-BISHOP  ::= "B"
-KNIGHT  ::= "N"
-ROOK    ::= "R"
-PAWN    ::= "P"
+(* Chess pieces *)
+king    ::= "K"
+queen   ::= "Q"
+bishop  ::= "B"
+knight  ::= "N"
+rook    ::= "R"
+pawn    ::= "P"
 
-(* ultimate ranks *)
-rank_ult ::= "1" | "8"
+(* Castling kingside king source and destination positions. *)
+move_castling_kingside  ::= "e" "1" "g" "1"   (* white *)
+                          | "e" "8" "g" "8"   (* black *)
 
-(* any chess board position; examples: "a8" "a1" "h8" "h1" *)
-pos ::= FILE RANK
+(* Castling queenside king source and destination positions. *)
+move_castling_queenside ::= "e" "1" "c" "1"   (* white *)
+                          | "e" "8" "c" "8"   (* black *)
 
-(* any chess board file (columns) *)
-FILE ::= "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h"
+(* Any chess board position. Examples: "a8" "a1" "h8" "h1" *)
+pos ::= file rank
 
-(* any chess board rank (rows) *)
-RANK ::= "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8"
+(* En passant source rank. *)
+rank_src_en_passant ::= "5" | "4"   (* white | black *)
+
+(* En passant destination rank. *)
+rank_dst_en_passant ::= "6" | "3"   (* white | black *)
+
+(* Ultimate ranks *)
+rank_ult ::= "8" | "1"    (* white | black *)
+
+(* Any chess board file (columns). *)
+file ::= "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h"
+
+(* Any chess board rank (rows). *)
+rank ::= "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8"
 
 ```
