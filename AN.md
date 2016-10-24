@@ -82,9 +82,11 @@ disambiguation ::= file (* disambiguate by including move's starting file *)
 
 (* Castling kingside move. *)
 castling_kingside  ::= "0-0"
+                     | "O-O"
 
 (* Castling queenside move. *)
 castling_queenside ::= "0-0-0"
+                     | "O-O-O"
 
 (* Capture piece modifier. *)
 capture_mod ::= "x" | ":"
